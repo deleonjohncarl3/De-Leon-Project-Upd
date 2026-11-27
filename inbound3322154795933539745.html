@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>LandWise: Know Your Land, Know Your Rights</title>
+  <meta name="description" content="Educating people about land ownership, boundaries, and responsible land management.">
+
+  <style>
+    :root {
+      --bg-start: #0A0A0A;
+      --bg-end: #1B1B1B;
+      --panel: rgba(255, 255, 255, 0.06);
+      --panel-strong: rgba(255, 255, 255, 0.10);
+      --border: rgba(255, 199, 44, 0.28);
+      --shadow: 0 14px 40px rgba(0, 0, 0, 0.60);
+
+      --ink: #F5F5F5;
+      --muted: #BDBDBD;
+      --accent: #FFC72C;
+      --on-accent: #111111;
+
+      --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+      color-scheme: dark;
+      box-sizing: border-box;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: inherit;
+    }
+
+    html {
+      scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 6rem);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      html {
+        scroll-behavior: smooth;
+      }
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      font-family: var(--font);
+      font-size: 1.0625rem;
+      line-height: 1.6;
+      background:
+        radial-gradient(circle at 85% 0%, rgba(255, 199, 44, 0.14), transparent 40%),
+        linear-gradient(180deg, var(--bg-start), var(--bg-end));
+    }
+
+    h1,
+    h2,
+    h3 {
+      line-height: 1.15;
+      margin: 0;
+      font-weight: 800;
+    }
+
+    p {
+      margin: 0 0 1em;
+      max-width: 62ch;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .wrap {
+      max-width: 60rem;
+      margin: 0 auto;
+      padding: 0 1.25rem 1rem;
+    }
+
+    .top,
+    .hero,
+    section,
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .top {
+      position: sticky;
+      top: 0.75rem;
+      z-index: 10;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.4rem 1.25rem;
+      margin-top: 1rem;
+      padding: 0.75rem 1.5rem;
+      border-radius: 28px;
+      background: rgba(10, 10, 10, 0.95);
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 1.2rem;
+      text-decoration: none;
+      color: var(--accent);
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem 1.25rem;
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    .hero {
+      margin: 1.5rem 0;
+      padding: 4rem 2.5rem 4.5rem;
+      border-radius: 32px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 7vw, 4.4rem);
+      letter-spacing: -0.02em;
+      max-width: 16ch;
+    }
+
+    .highlight {
+      color: var(--accent);
+    }
+
+    .lead {
+      font-size: 1.2rem;
+      color: var(--muted);
+      margin: 1.25rem 0 0;
+    }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1.75rem;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 0.75rem 1.5rem;
+      border-radius: 999px;
+      background: var(--accent);
+      color: var(--on-accent);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .button:hover {
+      filter: brightness(1.1);
+    }
+
+    .button.ghost {
+      background: transparent;
+      color: var(--accent);
+      border: 2px solid var(--accent);
+    }
+
+    section {
+      margin-bottom: 1.5rem;
+      padding: 2.5rem 2.5rem 2.25rem;
+      border-radius: 28px;
+    }
+
+    section h2 {
+      font-size: clamp(1.7rem, 4vw, 2.4rem);
+      margin-bottom: 1.25rem;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem;
+      margin-top: 1.5rem;
+    }
+
+    .card {
+      background: var(--panel-strong);
+      border-radius: 20px;
+      padding: 1.5rem;
+      border-top: 4px solid var(--accent);
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.4rem;
+      color: var(--accent);
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 1.5rem;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+    }
+
+    table {
+      width: 100%;
+      min-width: 34rem;
+      border-collapse: collapse;
+    }
+
+    th,
+    td {
+      padding: 0.9rem 1.1rem;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid var(--border);
+    }
+
+    thead th {
+      background: var(--accent);
+      color: var(--on-accent);
+    }
+
+    tbody th {
+      color: var(--accent);
+      width: 9rem;
+    }
+
+    td {
+      color: var(--muted);
+    }
+
+    tbody tr:last-child th,
+    tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .tip {
+      margin: 1.75rem 0 0;
+      padding: 1rem 1.25rem;
+      border-left: 5px solid var(--accent);
+      border-radius: 12px;
+      background: rgba(255, 199, 44, 0.10);
+    }
+
+    .tip p {
+      margin: 0;
+    }
+
+    footer {
+      padding: 1.5rem 0.5rem 2rem;
+      color: var(--muted);
+      font-size: 0.95rem;
+      text-align: center;
+    }
+
+    @media (max-width: 760px) {
+      .cards {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 2.5rem 1.5rem 3rem;
+      }
+
+      section {
+        padding: 2rem 1.5rem;
+      }
+
+      .top {
+        padding: 0.7rem 1.1rem;
+      }
+
+      nav {
+        gap: 0.25rem 0.9rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+
+    <header class="top">
+      <a class="brand" href="#top">LandWise</a>
+      <nav aria-label="Main">
+        <a href="#surveys">Surveys</a>
+        <a href="#difference">Title vs. tax declaration</a>
+        <a href="#boundaries">Boundaries</a>
+        <a href="#documents">Documents</a>
+      </nav>
+    </header>
+
+    <main id="top">
+
+      <div class="hero">
+        <h1>Know Your Land, <span class="highlight">Know Your Rights</span></h1>
+        <p class="lead">
+          Educating people about land ownership, boundaries, and responsible land management.
+        </p>
+        <div class="buttons">
+          <a class="button" href="#surveys">Start learning</a>
+          <a class="button ghost" href="#difference">Title vs. tax declaration</a>
+        </div>
+      </div>
+
+      <section id="surveys">
+        <h2>Why land surveys matter</h2>
+        <p>
+          A land survey measures a lot and marks its corners on the ground. It shows exactly where your land
+          begins and ends.
+        </p>
+        <div class="cards">
+          <div class="card">
+            <h3>Clear boundaries</h3>
+            <p>A survey shows where your land begins and ends, so you know exactly what you own.</p>
+          </div>
+          <div class="card">
+            <h3>Fewer disputes</h3>
+            <p>Marked corners and a lot plan help neighbors agree on where the line is.</p>
+          </div>
+          <div class="card">
+            <h3>Needed for titling and sales</h3>
+            <p>Surveys are used to register land, divide it into smaller lots, or sell part of it.</p>
+          </div>
+          <div class="card">
+            <h3>Better planning</h3>
+            <p>Before you build or put up a fence, a survey shows where your lot really is.</p>
+          </div>
+        </div>
+        <div class="tip">
+          <p>Land surveys should be done by a licensed geodetic engineer, so ask to see their license.</p>
+        </div>
+      </section>
+
+      <section id="difference">
+        <h2>Land title vs. tax declaration</h2>
+        <p>
+          People often mix these two up. They look similar, but they do very different jobs.
+        </p>
+        <div class="table-wrap">
+          <table aria-label="Comparison of a land title and a tax declaration">
+            <thead>
+              <tr>
+                <th scope="col"></th>
+                <th scope="col">Land title</th>
+                <th scope="col">Tax declaration</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">What it is</th>
+                <td>A certificate of title, such as an OCT or a TCT, issued through land registration.</td>
+                <td>A record of the property kept for real property tax.</td>
+              </tr>
+              <tr>
+                <th scope="row">Kept by</th>
+                <td>The Registry of Deeds.</td>
+                <td>The city or municipal assessor’s office.</td>
+              </tr>
+              <tr>
+                <th scope="row">Main purpose</th>
+                <td>Shows who the registered owner is.</td>
+                <td>Sets the value of the property for tax.</td>
+              </tr>
+              <tr>
+                <th scope="row">Proof of ownership?</th>
+                <td>Yes. It’s the strongest evidence of ownership.</td>
+                <td>No. It only shows a claim of ownership.</td>
+              </tr>
+              <tr>
+                <th scope="row">Where to get a copy</th>
+                <td>Registry of Deeds.</td>
+                <td>Assessor’s office.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="tip">
+          <p>Paying real property tax does not make you the owner. Always check the title.</p>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      HINDI PA TAPOS SIR, MALAYO PA PERO MALAPIT NA MATAPOS
+    </footer>
+
+  </div>
+</body>
+</html>
